@@ -1,0 +1,30 @@
+Causal Masking:
+----------------
+In autoregressive generation, a token must not access future tokens.
+
+For a sequence of length T:
+- Row i represents the query token at position i.
+- Column j represents the key token at position j.
+- A token at position i can attend only to positions j <= i.
+- Positions j > i correspond to future tokens must be masked.
+
+We use torch.triu(..., diagonal=1) to create an upper triangular
+mask, where:
+    True  -> Future token -> Attention is blocked.
+    False -> Past/current token -> Attention is allowed.
+
+Why use -infinity?
+------------------
+Before applying Softmax, masked attention scores are replaced
+with negative infinity (-inf).
+
+Since:
+    exp(-inf) = 0
+
+Softmax assigns zero probability to all masked future positions.
+
+Finally, the mask is reshaped to (1, 1, T, T) so it can be
+broadcast across the batch dimension and attention heads.
+
+The resulting attention matrix is lower triangular, ensuring
+that every token attends only to itself and preceding tokens.

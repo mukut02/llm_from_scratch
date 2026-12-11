@@ -1,5 +1,3 @@
-
-'''
 LEARNED vs SINUSOIDAL POSITIONAL ENCODING
 =========================================
 
@@ -67,4 +65,3 @@ through training.
 
 Sinusoidal encoding GENERATES positional representations
 using fixed mathematical functions.
-'''
