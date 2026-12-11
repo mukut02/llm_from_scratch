@@ -1,0 +1,70 @@
+
+'''
+LEARNED vs SINUSOIDAL POSITIONAL ENCODING
+=========================================
+
+1. LEARNED POSITIONAL ENCODING
+-----------------------------
+- Each sequence position has its own trainable embedding vector.
+- These vectors are initialized (usually randomly).
+- During training, backpropagation updates them to minimize
+  the prediction loss.
+- The model learns positional representations from data.
+
+Example:
+    Position 0 -> [0.2, 0.5, 0.1]
+    Position 1 -> [0.7, 0.3, 0.8]
+    Position 2 -> [0.4, 0.9, 0.2]
+
+These are illustrative learnable vectors.
+
+2. SINUSOIDAL POSITIONAL ENCODING
+---------------------------------
+- Positional vectors are generated using predefined
+  sine and cosine functions.
+- They are NOT trainable parameters.
+- Different frequencies represent different positional
+  patterns.
+- The encoding can be calculated for positions beyond
+  the training sequence length.
+
+Mathematical formulation:
+
+    PE(pos, 2i)   = sin(pos / 10000^(2i/d_model))
+
+    PE(pos, 2i+1) = cos(pos / 10000^(2i/d_model))
+
+Where:
+    pos     = Token position in the sequence
+    i       = Embedding dimension index
+    d_model = Embedding dimension
+
+3. KEY DIFFERENCES
+------------------
+
+LEARNED:
+    - Trainable positional vectors.
+    - Adapted through backpropagation.
+    - Requires a predefined maximum position table.
+    - May struggle with positions beyond the trained range.
+
+SINUSOIDAL:
+    - Fixed mathematical positional vectors.
+    - No positional parameters to train.
+    - Can generate encodings for arbitrary positions.
+    - Provides predefined patterns at different frequencies.
+
+4. COMMON OBJECTIVE
+------------------
+Both methods inject positional information into token
+representations so that the Transformer can account for
+sequence order.
+
+KEY TAKEAWAY:
+-------------
+Learned encoding DISCOVERS positional representations
+through training.
+
+Sinusoidal encoding GENERATES positional representations
+using fixed mathematical functions.
+'''

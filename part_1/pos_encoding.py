@@ -28,3 +28,40 @@ class SinusoidalPositionalEncoding(nn.Module):
     def forward(self, x: torch.Tensor):
         B, T, _ = x.shape
         return x + self.pe[:T].unsqueeze(0)
+
+'''
+WHY POSITIONAL ENCODING IS NEEDED IN TRANSFORMERS
+=================================================
+
+Self-attention calculates relationships between tokens but does
+not inherently understand their original sequence order.
+
+Without positional information, self-attention is
+PERMUTATION-EQUIVARIANT:
+
+    Rearranging input tokens rearranges their corresponding
+    outputs, but the model does not inherently understand
+    the change in word order.
+
+Example:
+    "Dog bites man"
+    "Man bites dog"
+
+Both sentences contain the same words, but their meanings
+are different because the word order changes.
+
+SOLUTION: POSITIONAL ENCODING
+-----------------------------
+Positional encoding injects information about the position
+of each token into its representation.
+
+    Position 0 -> First token
+    Position 1 -> Second token
+    Position 2 -> Third token
+
+KEY TAKEAWAY:
+-------------
+Positional encoding enables Transformers to understand not
+only WHAT the tokens are, but also WHERE they occur in
+the sequence.
+'''
